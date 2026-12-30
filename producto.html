@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Remera elegante Auren: detalles, talles y compra directa.">
+    <title>Remera elegante | Auren</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { color-scheme: light; font-family: Montserrat, Arial, sans-serif; color: #171717; background: #fff; }
+        * { box-sizing: border-box; }
+        body { min-width: 320px; margin: 0; }
+        button, a { font: inherit; }
+        .product { display: grid; width: min(100%, 1440px); min-height: 100vh; margin: 0 auto; padding: 1.5rem; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+        .gallery { position: relative; min-width: 0; background: #fff; }
+        .gallery-main { display: block; width: 100%; height: min(85vh, 850px); min-height: 520px; object-fit: contain; background: #fff; }
+        .gallery-controls { position: absolute; inset: 50% 1rem auto; display: flex; justify-content: space-between; transform: translateY(-50%); pointer-events: none; }
+        .gallery-controls button { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 0; border-radius: 50%; color: #111; background: rgba(255,255,255,.92); font-size: 1.5rem; cursor: pointer; pointer-events: auto; }
+        .gallery-thumbs { display: flex; width: min(100%, 26rem); max-width: 100%; justify-content: center; gap: .35rem; overflow-x: auto; margin-inline: auto; padding: .4rem 0; background: #f3f1ed; }
+        .gallery-thumbs button { width: 6rem; height: 6rem; flex: 0 0 auto; overflow: hidden; padding: 0; border: 1px solid #ddd; background: #fff; cursor: pointer; }
+        .gallery-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+        .details { max-width: 38rem; padding: clamp(1rem, 4vw, 3rem) 0; }
+        .eyebrow { margin: 0 0 .8rem; color: #777; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        h1 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; line-height: 1.15; }
+        .price { margin: 1.1rem 0; font-size: 1.25rem; font-weight: 700; }
+        .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.25rem 0; padding: 1rem 0; border-block: 1px solid #ddd; }
+        .meta span { display: block; margin-bottom: .45rem; color: #666; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+        .meta strong { font-size: 1rem; }
+        .quantity { display: grid; grid-template-columns: 1fr 2.75rem 2.75rem 2.75rem; align-items: center; gap: .5rem; padding: .45rem; border: 1px solid #ddd; background: #fff; }
+        .quantity button, .quantity output { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; }
+        .quantity button { border: 1px solid #c9b78e; color: #8a6f3e; background: #fff; font-size: 1.25rem; cursor: pointer; }
+        .quantity output { border-block: 1px solid #eee; font-weight: 700; }
+        .description { margin: 1.25rem 0; color: #555; font-size: .95rem; line-height: 1.7; }
+        .size-heading { display: inline-block; margin: .25rem 0 .65rem; padding: .7rem .85rem; border: 1px solid #d8c59a; color: #8a6f3e; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+        .sizes { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .sizes button { min-width: 3.2rem; height: 3.2rem; border: 1px solid #777; border-radius: .35rem; background: #fff; font-size: .8rem; font-weight: 700; cursor: pointer; }
+        .sizes button[aria-pressed="true"] { border-color: #8a6f3e; color: #fff; background: #8a6f3e; }
+        .size-error { min-height: 1.2rem; margin: .45rem 0 0; padding: .65rem .75rem; border-left: 3px solid #b42318; color: #8f1d18; background: #fff1ef; font-size: .85rem; font-weight: 700; line-height: 1.4; }
+        .size-error:empty { display: none; }
+        .size-guide { margin-top: .8rem; border: 1px solid #e4e1db; background: #fff; }
+        .size-guide summary { display: flex; min-height: 2.75rem; align-items: center; justify-content: space-between; gap: .75rem; padding: .7rem .85rem; cursor: pointer; list-style: none; }
+        .size-guide summary::-webkit-details-marker { display: none; }
+        .size-guide summary::after { content: '−'; color: #8a6f3e; font-size: 1.2rem; }
+        .size-guide:not([open]) summary::after { content: '+'; }
+        .size-guide-title { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+        .unit-switch { display: inline-flex; gap: .2rem; padding: .2rem; border-radius: 999px; background: #f1f0ed; }
+        .unit-switch button { min-width: 2rem; padding: .3rem .5rem; border: 0; border-radius: 999px; color: #555; background: transparent; font-size: .65rem; font-weight: 700; cursor: pointer; }
+        .unit-switch button[aria-pressed="true"] { color: #fff; background: #242424; }
+        .table-wrap { overflow-x: auto; padding: 0 .65rem .7rem; }
+        table { width: 100%; min-width: 27rem; border-collapse: collapse; text-align: center; font-size: .68rem; }
+        th, td { padding: .55rem .4rem; border: 1px solid #e7e7e7; white-space: nowrap; }
+        thead th { color: #444; background: #f5f5f5; }
+        tbody th { background: #f7f7f7; }
+        tbody tr:nth-child(3) { color: #a87536; font-weight: 700; }
+        .actions { display: grid; gap: .7rem; margin-top: 1.5rem; }
+        .buy, .more { display: flex; min-height: 3rem; align-items: center; justify-content: center; padding: .8rem 1rem; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-align: center; text-decoration: none; text-transform: uppercase; cursor: pointer; }
+        .buy { border: 1px solid #111; color: #fff; background: #111; }
+        .more { border: 1px solid #c9b78e; color: #725a32; background: #fff; }
+        .buy:disabled { opacity: .55; cursor: not-allowed; }
+        dialog { width: min(92vw, 30rem); max-width: none; padding: 1.5rem; border: 1px solid #d8c9aa; color: #211f1b; background: #fffdf8; box-shadow: 0 24px 70px rgba(0,0,0,.28); }
+        dialog::backdrop { background: rgba(20,18,15,.62); }
+        dialog h2 { margin: 0; font-size: 1.25rem; }
+        dialog p { color: #5e584e; font-size: .9rem; line-height: 1.5; }
+        .dialog-actions { display: flex; justify-content: flex-end; gap: .75rem; margin-top: 1.5rem; }
+        .dialog-actions button, .dialog-actions a { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; padding: .7rem 1rem; border: 0; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
+        .dialog-actions button { border: 1px solid #b9ad98; background: transparent; cursor: pointer; }
+        .dialog-actions a { color: #fff; background: #111; }
+        @media (max-width: 760px) {
+            .product { display: block; padding: 0 1rem 2rem; }
+            .gallery-main { height: min(68vh, 600px); min-height: 320px; }
+            .details { padding: 1.5rem 0; }
+        }
+    </style>
+</head>
+<body>
+    <main class="product">
+        <section class="gallery" aria-label="Imágenes de la remera elegante">
+            <img class="gallery-main" id="product-image" src="remera-mujer-elegante.jpeg" alt="Remera elegante color crema con cuello polo y detalles azules">
+            <div class="gallery-controls" aria-label="Controles de imágenes">
+                <button type="button" id="previous-image" aria-label="Imagen anterior">‹</button>
+                <button type="button" id="next-image" aria-label="Imagen siguiente">›</button>
+            </div>
+            <div class="gallery-thumbs" id="gallery-thumbs" aria-label="Elegir imagen"></div>
+        </section>
+
+        <section class="details" aria-labelledby="product-title">
+            <p class="eyebrow">Detalle del producto</p>
+            <h1 id="product-title">Remera elegante</h1>
+            <p class="price">$ 35,000</p>
+            <div class="meta">
+                <div><span>Marca</span><strong>Auren</strong></div>
+                <div><span>Categoría</span><strong>Indumentaria mujer</strong></div>
+            </div>
+
+            <div class="quantity" aria-label="Cantidad">
+                <span>Cantidad</span>
+                <button type="button" id="decrease-quantity" aria-label="Disminuir cantidad">−</button>
+                <output id="quantity" aria-live="polite">1</output>
+                <button type="button" id="increase-quantity" aria-label="Aumentar cantidad">+</button>
+            </div>
+            <p class="description">Prenda de corte holgado con cuello polo, escote en V y franja contrastante en la manga, de estilo casual-elegante.</p>
+
+            <h2 class="size-heading">Seleccioná un talle</h2>
+            <div class="sizes" id="sizes" aria-label="Seleccionar talle">
+                <button type="button" aria-pressed="false">S</button>
+                <button type="button" aria-pressed="false">M</button>
+                <button type="button" aria-pressed="false">L</button>
+                <button type="button" aria-pressed="false">XL</button>
+            </div>
+            <p class="size-error" id="size-error" aria-live="polite"></p>
+
+            <details class="size-guide" open>
+                <summary>
+                    <span class="size-guide-title">Guía de talles</span>
+                    <span class="unit-switch" role="group" aria-label="Unidad de medida">
+                        <button type="button" data-unit="cm" aria-pressed="true">cm</button>
+                        <button type="button" data-unit="in" aria-pressed="false">in</button>
+                    </span>
+                </summary>
+                <div class="table-wrap">
+                    <table>
+                        <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Medidas corporales por talle</caption>
+                        <thead><tr><th scope="col">Talla</th><th scope="col">Altura</th><th scope="col">Pecho</th><th scope="col">Cintura</th><th scope="col">Caderas</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">XS</th><td data-cm="160-165">160–165</td><td data-cm="82-86">82–86</td><td data-cm="62-66">62–66</td><td data-cm="87-91">87–91</td></tr>
+                            <tr><th scope="row">S</th><td data-cm="165-170">165–170</td><td data-cm="86-90">86–90</td><td data-cm="66-70">66–70</td><td data-cm="91-95">91–95</td></tr>
+                            <tr><th scope="row">M</th><td data-cm="165-170">165–170</td><td data-cm="90-94">90–94</td><td data-cm="70-74">70–74</td><td data-cm="95-99">95–99</td></tr>
+                            <tr><th scope="row">L</th><td data-cm="170-175">170–175</td><td data-cm="94-100">94–100</td><td data-cm="74-80">74–80</td><td data-cm="99-105">99–105</td></tr>
+                            <tr><th scope="row">XL</th><td data-cm="170-175">170–175</td><td data-cm="100-106">100–106</td><td data-cm="80-86">80–86</td><td data-cm="105-111">105–111</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+
+            <div class="actions">
+                <button type="button" class="buy" id="buy-button">Agregar al carrito</button>
+                <a class="more" href="indumentaria.html#remera-mujer">Ver más</a>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="purchase-dialog" aria-labelledby="purchase-title">
+        <h2 id="purchase-title">Compra directa</h2>
+        <p id="purchase-summary"></p>
+        <div class="dialog-actions">
+            <button type="button" id="close-dialog">Seguir viendo</button>
+            <a id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer">Continuar por WhatsApp</a>
+        </div>
+    </dialog>
+
+    <script>
+        (() => {
+            const images = [
+                'remera-mujer-elegante.jpeg',
+                'remera-mujer-elegante-2.jpeg',
+                'remera-mujer-elegante-3.jpeg',
+                'remera-mujer-elegante-4.jpeg'
+            ];
+            const image = document.getElementById('product-image');
+            const thumbs = document.getElementById('gallery-thumbs');
+            let currentImage = 0;
+            let quantity = 1;
+            let selectedSize = '';
+
+            const showImage = (index) => {
+                currentImage = (index + images.length) % images.length;
+                image.src = images[currentImage];
+                thumbs.querySelectorAll('button').forEach((button, buttonIndex) => {
+                    button.setAttribute('aria-current', String(buttonIndex === currentImage));
+                });
+            };
+
+            images.forEach((src, index) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.setAttribute('aria-label', `Ver imagen ${index + 1}`);
+                const thumbnail = document.createElement('img');
+                thumbnail.src = src;
+                thumbnail.alt = '';
+                button.append(thumbnail);
+                button.addEventListener('click', () => showImage(index));
+                thumbs.append(button);
+            });
+            showImage(0);
+            document.getElementById('previous-image').addEventListener('click', () => showImage(currentImage - 1));
+            document.getElementById('next-image').addEventListener('click', () => showImage(currentImage + 1));
+
+            document.getElementById('decrease-quantity').addEventListener('click', () => {
+                quantity = Math.max(1, quantity - 1);
+                document.getElementById('quantity').textContent = quantity;
+            });
+            document.getElementById('increase-quantity').addEventListener('click', () => {
+                quantity += 1;
+                document.getElementById('quantity').textContent = quantity;
+            });
+
+            document.querySelectorAll('#sizes button').forEach((button) => {
+                button.addEventListener('click', () => {
+                    selectedSize = button.textContent.trim();
+                    document.querySelectorAll('#sizes button').forEach((option) => {
+                        option.setAttribute('aria-pressed', String(option === button));
+                    });
+                    document.getElementById('size-error').textContent = '';
+                });
+            });
+
+            const unitButtons = document.querySelectorAll('[data-unit]');
+            document.querySelectorAll('[data-cm]').forEach((cell) => {
+                const cmRange = cell.dataset.cm.split('-').map(Number);
+                cell.dataset.in = cmRange.map((value) => (Math.round(value / 2.54 * 10) / 10).toString()).join('-');
+            });
+            unitButtons.forEach((button) => {
+                button.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    const unit = button.dataset.unit;
+                    unitButtons.forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
+                    document.querySelectorAll('[data-cm]').forEach((cell) => {
+                        cell.textContent = (unit === 'cm' ? cell.dataset.cm : cell.dataset.in).replace('-', '–');
+                    });
+                });
+            });
+
+            const dialog = document.getElementById('purchase-dialog');
+            document.getElementById('buy-button').addEventListener('click', () => {
+                if (!selectedSize) {
+                    document.getElementById('size-error').textContent = 'Seleccioná un talle para continuar.';
+                    document.getElementById('sizes').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                const summary = `Remera elegante · $ 35,000 · Cantidad: ${quantity} · Talle ${selectedSize}. Se abrirá WhatsApp para coordinar la compra.`;
+                document.getElementById('purchase-summary').textContent = summary;
+                const message = [
+                    'Hola, quiero comprar directamente este producto en Auren.',
+                    'Producto: Remera elegante',
+                    'Precio: $ 35,000',
+                    `Cantidad: ${quantity}`,
+                    `Talle: ${selectedSize}`
+                ].join('\n');
+                document.getElementById('whatsapp-link').href = `https://wa.me/5493516137651?text=${encodeURIComponent(message)}`;
+                dialog.showModal();
+            });
+            document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
+            dialog.addEventListener('click', (event) => {
+                if (event.target === dialog) dialog.close();
+            });
+        })();
+    </script>
+</body>
+</html>
